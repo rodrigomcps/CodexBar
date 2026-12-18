@@ -1,0 +1,80 @@
+name: Sub2API icon proof (PR 5603, proof branch only)
+
+on:
+  push:
+    branches: [proof/sub2api-icon-5603]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select newest Xcode and print environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls -d /Applications/Xcode*.app || true
+          XCODE="$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)"
+          echo "Using $XCODE"
+          echo "DEVELOPER_DIR=$XCODE/Contents/Developer" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR="$XCODE/Contents/Developer"
+          sw_vers
+          uname -m
+          xcodebuild -version
+          swift --version
+          xcrun --show-sdk-version
+          git log --oneline -4
+
+      - name: Confirm proof tree equals PR head plus harness only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --stat f739886ed4c4827ff39ee15c1f347b77a5ef6213 HEAD
+          test -z "$(git diff --name-only f739886ed4c4827ff39ee15c1f347b77a5ef6213 HEAD -- Sources Package.swift Package.resolved)"
+          shasum -a 256 Sources/CodexBarCore/Providers/Sub2API/Sub2APIProviderDescriptor.swift Sources/CodexBar/IconRemainingResolver.swift Sources/CodexBar/IconRenderer.swift
+
+      - name: AFTER - PR head f739886
+        shell: bash
+        env:
+          CODEXBAR_SUB2API_PROOF_DIR: ${{ runner.temp }}/proof
+          CODEXBAR_SUB2API_PROOF_LABEL: after-f739886
+        run: |
+          set -euo pipefail
+          swift test --filter Sub2APIIconProofHarness 2>&1 | tail -150
+
+      - name: BEFORE - base 1a9a8cb (revert only the PR production file)
+        shell: bash
+        env:
+          CODEXBAR_SUB2API_PROOF_DIR: ${{ runner.temp }}/proof
+          CODEXBAR_SUB2API_PROOF_LABEL: before-1a9a8cb
+        run: |
+          set -euo pipefail
+          git checkout 1a9a8cba8 -- Sources/CodexBarCore/Providers/Sub2API/Sub2APIProviderDescriptor.swift
+          test -z "$(git diff --name-only 1a9a8cba8 -- Sources Package.swift Package.resolved)"
+          shasum -a 256 Sources/CodexBarCore/Providers/Sub2API/Sub2APIProviderDescriptor.swift
+          swift test --filter Sub2APIIconProofHarness 2>&1 | tail -150
+
+      - name: Print proof files
+        if: always()
+        shell: bash
+        run: |
+          ls -la "$RUNNER_TEMP/proof" || true
+          cat "$RUNNER_TEMP"/proof/*-proof.txt || true
+          shasum -a 256 "$RUNNER_TEMP"/proof/* || true
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sub2api-icon-proof
+          path: ${{ runner.temp }}/proof
+          if-no-files-found: warn
+          retention-days: 30
