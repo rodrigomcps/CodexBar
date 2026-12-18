@@ -13,8 +13,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26]
+        include:
+          # Same hosted image label and Xcode as upstream CI (Xcode 27).
+          - os: xcode-27
+            xcode: /Applications/Xcode_27.0.app
+            swiftflags: ""
+          # Xcode 26.6 cannot type-check one unrelated upstream expression within the default solver limits,
+          # so raise only the solver limits (no source change).
+          - os: macos-26
+            xcode: newest
+            swiftflags: "-Xswiftc -Xfrontend -Xswiftc -solver-scope-threshold=50000000 -Xswiftc -Xfrontend -Xswiftc -solver-trail-threshold=500000000 -Xswiftc -Xfrontend -Xswiftc -solver-expression-time-threshold=3000"
     runs-on: ${{ matrix.os }}
+    env:
+      PROOF_SWIFTFLAGS: ${{ matrix.swiftflags }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,7 +38,9 @@ jobs:
         run: |
           set -euo pipefail
           ls -d /Applications/Xcode*.app || true
-          XCODE="$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)"
+          ls -la /Applications/Xcode.app || true
+          XCODE="${{ matrix.xcode }}"
+          if [[ "$XCODE" == newest ]]; then XCODE="$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)"; fi
           echo "Using $XCODE"
           echo "DEVELOPER_DIR=$XCODE/Contents/Developer" >> "$GITHUB_ENV"
           export DEVELOPER_DIR="$XCODE/Contents/Developer"
@@ -53,7 +66,7 @@ jobs:
           CODEXBAR_SUB2API_PROOF_LABEL: after-f739886
         run: |
           set -euo pipefail
-          swift test --filter Sub2APIIconProofHarness > "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" 2>&1 || status=$?
+          swift test $PROOF_SWIFTFLAGS --filter Sub2APIIconProofHarness > "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" 2>&1 || status=$?
           grep -nE "error:|Stack dump|PLEASE submit" "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" | head -80 || true
           grep -E "Sub2APIIconProofHarness|\[(after|before)-" "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" || true
           tail -40 "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log"
@@ -69,7 +82,7 @@ jobs:
           git checkout 1a9a8cba8 -- Sources/CodexBarCore/Providers/Sub2API/Sub2APIProviderDescriptor.swift
           test -z "$(git diff --name-only 1a9a8cba8 -- Sources Package.swift Package.resolved)"
           shasum -a 256 Sources/CodexBarCore/Providers/Sub2API/Sub2APIProviderDescriptor.swift
-          swift test --filter Sub2APIIconProofHarness > "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" 2>&1 || status=$?
+          swift test $PROOF_SWIFTFLAGS --filter Sub2APIIconProofHarness > "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" 2>&1 || status=$?
           grep -nE "error:|Stack dump|PLEASE submit" "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" | head -80 || true
           grep -E "Sub2APIIconProofHarness|\[(after|before)-" "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" || true
           tail -40 "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log"
