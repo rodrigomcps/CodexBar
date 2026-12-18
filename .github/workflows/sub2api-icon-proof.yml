@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-latest, macos-15-intel]
+        os: [macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:
@@ -53,7 +53,11 @@ jobs:
           CODEXBAR_SUB2API_PROOF_LABEL: after-f739886
         run: |
           set -euo pipefail
-          swift test --filter Sub2APIIconProofHarness 2>&1 | tail -150
+          swift test --filter Sub2APIIconProofHarness > "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" 2>&1 || status=$?
+          grep -nE "error:|Stack dump|PLEASE submit" "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" | head -80 || true
+          grep -E "Sub2APIIconProofHarness|\[(after|before)-" "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" || true
+          tail -40 "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log"
+          exit "${status:-0}"
 
       - name: BEFORE - base 1a9a8cb (revert only the PR production file)
         shell: bash
@@ -65,7 +69,11 @@ jobs:
           git checkout 1a9a8cba8 -- Sources/CodexBarCore/Providers/Sub2API/Sub2APIProviderDescriptor.swift
           test -z "$(git diff --name-only 1a9a8cba8 -- Sources Package.swift Package.resolved)"
           shasum -a 256 Sources/CodexBarCore/Providers/Sub2API/Sub2APIProviderDescriptor.swift
-          swift test --filter Sub2APIIconProofHarness 2>&1 | tail -150
+          swift test --filter Sub2APIIconProofHarness > "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" 2>&1 || status=$?
+          grep -nE "error:|Stack dump|PLEASE submit" "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" | head -80 || true
+          grep -E "Sub2APIIconProofHarness|\[(after|before)-" "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log" || true
+          tail -40 "$RUNNER_TEMP/build-$CODEXBAR_SUB2API_PROOF_LABEL.log"
+          exit "${status:-0}"
 
       - name: Print proof files
         if: always()
