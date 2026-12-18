@@ -1,0 +1,150 @@
+[before-1a9a8cb] scenario=rate-limits-only snapshot.primary=nil snapshot.secondary=nil extraRateWindows=["5h", "7d"]
+[before-1a9a8cb] scenario=rate-limits-only mode=used IconRemainingResolver.primary=nil IconRemainingResolver.secondary=nil IconRenderer.topFillPx=0/30 IconRenderer.bottomFillPx=0/30
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]         .++++++++++++++++++++++.      
+[before-1a9a8cb]       .++++++++++++++++++++++++++.    
+[before-1a9a8cb]       +++++..................+++++    
+[before-1a9a8cb]      .+++......................+++.   
+[before-1a9a8cb]      +++........................+++   
+[before-1a9a8cb]      +++........................+++   
+[before-1a9a8cb]      +++........................+++   
+[before-1a9a8cb]      +++........................+++   
+[before-1a9a8cb]      .+++......................+++.   
+[before-1a9a8cb]       +++++..................+++++    
+[before-1a9a8cb]       .++++++++++++++++++++++++++.    
+[before-1a9a8cb]         .++++++++++++++++++++++.      
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]        ..........................     
+[before-1a9a8cb]       ............................    
+[before-1a9a8cb]      ..............................   
+[before-1a9a8cb]      ..............................   
+[before-1a9a8cb]      ..............................   
+[before-1a9a8cb]      ..............................   
+[before-1a9a8cb]       ............................    
+[before-1a9a8cb]        ..........................     
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb] scenario=rate-limits-only mode=remaining IconRemainingResolver.primary=nil IconRemainingResolver.secondary=nil IconRenderer.topFillPx=0/30 IconRenderer.bottomFillPx=0/30
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]         .++++++++++++++++++++++.      
+[before-1a9a8cb]       .++++++++++++++++++++++++++.    
+[before-1a9a8cb]       +++++..................+++++    
+[before-1a9a8cb]      .+++......................+++.   
+[before-1a9a8cb]      +++........................+++   
+[before-1a9a8cb]      +++........................+++   
+[before-1a9a8cb]      +++........................+++   
+[before-1a9a8cb]      +++........................+++   
+[before-1a9a8cb]      .+++......................+++.   
+[before-1a9a8cb]       +++++..................+++++    
+[before-1a9a8cb]       .++++++++++++++++++++++++++.    
+[before-1a9a8cb]         .++++++++++++++++++++++.      
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]        ..........................     
+[before-1a9a8cb]       ............................    
+[before-1a9a8cb]      ..............................   
+[before-1a9a8cb]      ..............................   
+[before-1a9a8cb]      ..............................   
+[before-1a9a8cb]      ..............................   
+[before-1a9a8cb]       ............................    
+[before-1a9a8cb]        ..........................     
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb] scenario=quota35-plus-rate-limits snapshot.primary=35.0 snapshot.secondary=nil extraRateWindows=["5h", "7d"]
+[before-1a9a8cb] scenario=quota35-plus-rate-limits mode=used IconRemainingResolver.primary=35.0 IconRemainingResolver.secondary=nil IconRenderer.topFillPx=11/30 IconRenderer.bottomFillPx=0/30
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]          .######++++++++++++++.       
+[before-1a9a8cb]         ########++++++++++++++++      
+[before-1a9a8cb]        #########............+++++     
+[before-1a9a8cb]       ##########..............++++    
+[before-1a9a8cb]      .##########...............+++.   
+[before-1a9a8cb]      ###########................+++   
+[before-1a9a8cb]      ###########................+++   
+[before-1a9a8cb]      ###########.................++   
+[before-1a9a8cb]      ###########.................++   
+[before-1a9a8cb]      ###########................+++   
+[before-1a9a8cb]      ###########................+++   
+[before-1a9a8cb]      .##########...............+++.   
+[before-1a9a8cb]       ##########..............++++    
+[before-1a9a8cb]        #########............+++++     
+[before-1a9a8cb]         ########++++++++++++++++      
+[before-1a9a8cb]          .######++++++++++++++.       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb] scenario=quota35-plus-rate-limits mode=remaining IconRemainingResolver.primary=65.0 IconRemainingResolver.secondary=nil IconRenderer.topFillPx=20/30 IconRenderer.bottomFillPx=0/30
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]          .###############+++++.       
+[before-1a9a8cb]         #################+++++++      
+[before-1a9a8cb]        ##################...+++++     
+[before-1a9a8cb]       ###################.....++++    
+[before-1a9a8cb]      .###################......+++.   
+[before-1a9a8cb]      ####################.......+++   
+[before-1a9a8cb]      ####################.......+++   
+[before-1a9a8cb]      ####################........++   
+[before-1a9a8cb]      ####################........++   
+[before-1a9a8cb]      ####################.......+++   
+[before-1a9a8cb]      ####################.......+++   
+[before-1a9a8cb]      .###################......+++.   
+[before-1a9a8cb]       ###################.....++++    
+[before-1a9a8cb]        ##################...+++++     
+[before-1a9a8cb]         #################+++++++      
+[before-1a9a8cb]          .###############+++++.       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
+[before-1a9a8cb]                                       
